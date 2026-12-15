@@ -1,4 +1,5 @@
 import { type Locator, type Page } from '@playwright/test';
+import { parsePrice } from './price.utils';
 
 type InventorySortOption =
   | 'Name (A to Z)'
@@ -48,17 +49,25 @@ export class InventoryPage {
     return names.map((name) => name.trim());
   }
 
+  async getAvailableProducts(
+    minimumCount: number,
+    maximumCount = Number.POSITIVE_INFINITY,
+  ): Promise<string[]> {
+    const availableProducts = await this.getProductNames();
+    const selectedProducts = availableProducts.slice(0, maximumCount);
+
+    if (selectedProducts.length < minimumCount) {
+      throw new Error(
+        `Expected at least ${minimumCount} products, but inventory contains ${availableProducts.length}.`,
+      );
+    }
+
+    return selectedProducts;
+  }
+
   async getProductPrices(): Promise<number[]> {
     const prices = await this.productPrices.allTextContents();
-    return prices.map((priceText) => {
-      const match = /^\$(\d+(?:\.\d{1,2})?)$/.exec(priceText.trim());
-
-      if (!match) {
-        throw new Error(`Unable to parse product price: ${priceText}`);
-      }
-
-      return Number(match[1]);
-    });
+    return prices.map(parsePrice);
   }
 
   async openCart(): Promise<void> {
