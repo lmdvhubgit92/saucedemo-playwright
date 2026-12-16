@@ -1,3 +1,4 @@
+[![Playwright Tests](https://github.com/lmdvhubgit92/saucedemo-playwright/actions/workflows/playwright.yml/badge.svg)](https://github.com/lmdvhubgit92/saucedemo-playwright/actions/workflows/playwright.yml)
 # SauceDemo Playwright Automation
 
 An end-to-end UI automation project for validating key shopping workflows in the SauceDemo demo
