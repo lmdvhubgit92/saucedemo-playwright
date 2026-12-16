@@ -9,8 +9,8 @@ jobs:
     timeout-minutes: 60
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-node@v4
+    - uses: actions/checkout@v6
+    - uses: actions/setup-node@v6
       with:
         node-version: lts/*
     - name: Install dependencies
@@ -26,7 +26,7 @@ jobs:
         STANDARD_USER: ${{ secrets.STANDARD_USER }}
         SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD }}
         LOCKED_OUT_USER: ${{ secrets.LOCKED_OUT_USER }}
-    - uses: actions/upload-artifact@v4
+    - uses: actions/upload-artifact@v5
       if: ${{ !cancelled() }}
       with:
         name: playwright-artifacts
