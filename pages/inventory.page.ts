@@ -12,6 +12,8 @@ export class InventoryPage {
   readonly productPrices: Locator;
   readonly cartButton: Locator;
   readonly cartBadge: Locator;
+  readonly menuButton: Locator;
+  readonly logoutButton: Locator;
 
   constructor(private readonly page: Page) {
     this.title = page.getByText('Products', { exact: true });
@@ -21,6 +23,8 @@ export class InventoryPage {
     this.productPrices = this.productItems.locator('[data-test="inventory-item-price"]');
     this.cartButton = page.getByRole('button', { name: /^Cart/ });
     this.cartBadge = page.locator('[data-test="shopping-cart-badge"]');
+    this.menuButton = page.getByRole('button', { name: 'Open Menu' });
+    this.logoutButton = page.getByRole('button', { name: 'Logout' });
   }
 
   async goto(): Promise<void> {
@@ -69,6 +73,11 @@ export class InventoryPage {
 
   async openCart(): Promise<void> {
     await this.cartButton.click();
+  }
+
+  async logout(): Promise<void> {
+    await this.menuButton.click();
+    await this.logoutButton.click();
   }
 
   async openProductDetails(productName: string): Promise<void> {

@@ -26,7 +26,7 @@ test.describe('Authentication - HU-01', () => {
     await expect(page.getByText('Products', { exact: true })).toBeVisible();
   });
 
-  test('Login fallido con contraseña incorrecta', async () => {
+  test('Login fallido con contraseña incorrecta @regression', async () => {
     await loginPage.login(requiredEnv('STANDARD_USER'), 'wrong_password');
 
     await expect(loginPage.errorMessage).toBeVisible();
@@ -35,7 +35,7 @@ test.describe('Authentication - HU-01', () => {
     );
   });
 
-  test('Login fallido con usuario bloqueado', async () => {
+  test('Login fallido con usuario bloqueado @regression', async () => {
     await loginPage.login(requiredEnv('LOCKED_OUT_USER'), requiredEnv('SAUCE_PASSWORD'));
 
     await expect(loginPage.errorMessage).toBeVisible();
@@ -44,7 +44,7 @@ test.describe('Authentication - HU-01', () => {
     );
   });
 
-  test('Acceso directo a inventario sin sesión activa', async ({ page }) => {
+  test('Acceso directo a inventario sin sesión activa @regression', async ({ page }) => {
     await page.goto('/inventory.html');
 
     await expect(page).toHaveURL(/\/$/);

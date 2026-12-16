@@ -1,72 +1,104 @@
-# Test Plan — SauceDemo E2E Automation Suite
+# SauceDemo E2E Automation Test Plan
 
-## 1. Objetivo y Contexto
-Validar de forma automatizada los flujos críticos de negocio de la tienda web **SauceDemo** (autenticación, navegación de catálogo, gestión de carrito y checkout), asegurando estabilidad, velocidad de ejecución en CI/CD y trazabilidad ante fallos.
+## 1. Objective and Context
 
-- **Aplicación bajo prueba (AUT):** SauceDemo (`https://www.saucedemo.com`)
-- **Tipo de pruebas:** End-to-End (E2E) UI funcionales y de control de acceso.
-- **Stack técnico:** Playwright + TypeScript, Page Object Model (POM) + Custom Fixtures, GitHub Actions (CI/CD), exploración asistida con Playwright MCP / CLI.
+This plan describes automated validation of critical business workflows in the **SauceDemo** web
+store, including authentication, catalog navigation, cart management, and checkout. It aims to
+support stable execution, fast CI/CD feedback, and traceability when tests fail.
 
----
-
-## 2. Alcance (Scope)
-
-### En alcance (In-Scope)
-- **Autenticación y sesión:** Login exitoso (`standard_user`), credenciales inválidas, campos vacíos, usuario bloqueado (`locked_out_user`), logout y protección de rutas internas sin sesión activa.
-- **Catálogo e inventario:** Visualización de productos, detalle de producto, ordenamiento (por nombre A-Z / Z-A y por precio menor-mayor / mayor-menor).
-- **Carrito de compras:** Agregar y quitar ítems desde el catálogo y desde el carrito, actualización del contador (*badge*), persistencia del estado entre vistas.
-- **Flujo de Checkout:** Validación de campos obligatorios (Nombre, Apellido, Código Postal), cálculo de subtotal, impuestos (*tax*) y total, confirmación final de compra.
-
-### Fuera de alcance (Out-of-Scope)
-- Pruebas de carga, estrés o rendimiento (*performance testing*).
-- Pruebas de seguridad ofensiva (XSS, SQLi).
-- Validación de bugs intencionales de usuarios especiales de demo (ej. `problem_user` o `visual_user`), salvo que se agregue una suite exploratoria aparte documentada como hallazgos.
+- **Application under test (AUT):** SauceDemo (`https://www.saucedemo.com`)
+- **Test types:** End-to-end (E2E) functional UI and access-control tests.
+- **Technology stack:** Playwright, TypeScript, the Page Object Model (POM), and GitHub Actions
+  (CI/CD).
 
 ---
 
-## 3. Estrategia de Pruebas y Arquitectura
-- **Pirámide y prioridad:** Priorizar los flujos de mayor impacto en el negocio (*Smoke / Critical Path*) para que corran en cada Push/PR, y la regresión completa en merges a `main` o ejecuciones programadas.
-- **Independencia y velocidad (`storageState`):**
-  - Los tests de **Login** probarán la UI de autenticación directamente.
-  - Los tests de **Catálogo, Carrito y Checkout** reutilizarán sesión autenticada mediante un proyecto `setup` (`storageState`) para no repetir el login en cada test.
-- **Locators y estabilidad:** Uso estricto de locators accesibles (`getByRole`, `getByPlaceholder`, `getByText`) y `data-test` de la aplicación cuando sea necesario. Cero esperas fijas (`waitForTimeout`).
-- **Uso de Playwright MCP / CLI en el proceso:**
-  - Se utilizará **Playwright MCP** o **Playwright CLI** en la fase de exploración para inspeccionar el árbol de accesibilidad, validar selectores resilientes y prototipar flujos antes de consolidarlos en Page Objects y specs deterministas.
+## 2. Current Scope / Implemented Coverage
+
+Current coverage consists of scenarios implemented in `tests/`:
+
+- **Authentication and session (TC-01–TC-05):** successful login, incorrect password, locked-out
+  user, accessing inventory without a session, and logging out from the sidebar menu.
+- **Catalog (TC-06–TC-07):** sorting by price (low to high and high to low) and by name (A–Z and
+  Z–A).
+- **Cart (TC-08–TC-09):** adding multiple products and checking the cart count; removing products
+  from the catalog or cart; preserving cart state after reload and when switching between inventory
+  and cart.
+- **Checkout (TC-10–TC-11):** completing a purchase and checking the subtotal, tax, total, and
+  confirmation; validating required first name, last name, and postal code fields.
+
+### Out of Scope
+
+- Load, stress, and performance testing.
+- Offensive security testing (XSS, SQLi).
+- Testing intentional bugs in special demo users (e.g., `problem_user` or `visual_user`), unless a
+  separate exploratory suite is added and its findings documented.
 
 ---
 
-## 4. Matriz de Cobertura y Riesgos
+## 3. Test Strategy and Architecture
 
-| ID | Módulo / HU | Escenario de Prueba | Prioridad | Tipo / Tag | Riesgo que mitiga |
+- **Current execution:** the workflow runs the complete suite in Chromium on pushes and pull
+  requests to `main` and `master`.
+- **Independence and speed (`storageState`):**
+  - Login tests exercise the authentication UI directly.
+  - Authenticated tests reuse the session created by `tests/auth.setup.ts` through `storageState`;
+    interactive login is also tested separately.
+- **Locators and stability:** use accessible locators (`getByRole`, `getByText`) and application
+  `data-test` selectors where needed. Tests do not use fixed waits (`waitForTimeout`).
+
+---
+
+## 4. Coverage and Risk Matrix
+
+| ID | Feature / HU | Test Scenario | Priority | Type / Tag | Risk Mitigated |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **TC-01** | HU-01 Auth | Login exitoso con `standard_user` | Alta (P1) | `@smoke` | Bloqueo total de acceso al sistema |
-| **TC-02** | HU-01 Auth | Login fallido con contraseña incorrecta | Alta (P1) | `@regression` | Fallo en validación de credenciales |
-| **TC-03** | HU-01 Auth | Login con usuario bloqueado (`locked_out_user`) | Alta (P1) | `@regression` | Acceso indebido de cuentas restringidas |
-| **TC-04** | HU-01 Auth | Acceso directo a `/inventory.html` sin sesión | Media (P2) | `@regression` | Exposición de rutas privadas sin auth |
-| **TC-05** | HU-01 Auth | Cierre de sesión (Logout) desde menú lateral | Media (P2) | `@regression` | Persistencia insegura de sesión |
-| **TC-06** | HU-02 Catálogo | Ordenamiento por precio (Low to High y High to Low) | Media (P2) | `@regression` | Errores de filtrado/visualización de precios |
-| **TC-07** | HU-02 Catálogo | Ordenamiento por nombre (A to Z y Z to A) | Baja (P3) | `@regression` | Errores de ordenamiento alfabético |
-| **TC-08** | HU-03 Carrito | Agregar múltiples productos y verificar contador | Alta (P1) | `@smoke` | Pérdida de ítems seleccionados |
-| **TC-09** | HU-03 Carrito | Eliminar productos desde catálogo y desde carrito | Media (P2) | `@regression` | Desincronización del estado del carrito |
-| **TC-10** | HU-04 Checkout | Compra completa (E2E) y validación de totales | Alta (P1) | `@smoke` | Imposibilidad de completar ventas |
-| **TC-11** | HU-04 Checkout | Validación de campos obligatorios en Checkout Step 1 | Media (P2) | `@regression` | Órdenes incompletas sin datos de envío |
+| **TC-01** | HU-01 Auth | Successful login with `standard_user` | High (P1) | `@smoke` | Users cannot access the application |
+| **TC-02** | HU-01 Auth | Login fails with an incorrect password | High (P1) | `@regression` | Credential validation fails |
+| **TC-03** | HU-01 Auth | Login with a locked-out user (`locked_out_user`) | High (P1) | `@regression` | Restricted accounts gain access |
+| **TC-04** | HU-01 Auth | Direct access to `/inventory.html` without a session | Medium (P2) | `@regression` | Private routes are exposed without authentication |
+| **TC-05** | HU-01 Auth | Log out using the sidebar menu | Medium (P2) | `@regression` | Session remains active after logout |
+| **TC-06** | HU-02 Catalog | Sort by price (low to high and high to low) | Medium (P2) | `@regression` | Product prices are displayed in the wrong order |
+| **TC-07** | HU-02 Catalog | Sort by name (A to Z and Z to A) | Low (P3) | `@regression` | Products are sorted alphabetically incorrectly |
+| **TC-08** | HU-03 Cart | Add multiple products and verify the cart count | High (P1) | `@smoke` | Selected items are lost |
+| **TC-09** | HU-03 Cart | Remove products from the catalog/cart and preserve cart state after reload or view changes | Medium (P2) | `@regression` | Cart state becomes inconsistent or is lost |
+| **TC-10** | HU-04 Checkout | Complete a purchase (E2E) and verify totals | High (P1) | `@smoke` | Customers cannot complete purchases |
+| **TC-11** | HU-04 Checkout | Validate required fields in Checkout Step 1 | Medium (P2) | `@regression` | Orders are submitted without required information |
+
+### Tagging Convention
+
+Functional tests use the tag from this matrix in their title: `@smoke` for critical workflows and
+`@regression` for other scenarios. `tests/auth.setup.ts` prepares a reusable session, and
+`tests/seed.spec.ts` is a code-generation placeholder; both are support files, not tagged functional
+scenarios.
 
 ---
 
-## 5. Entornos, Navegadores y Estrategia CI/CD
-- **Navegadores:** Chromium (principal en PRs para feedback rápido), Firefox y WebKit (en ejecución completa / nightly o release).
-- **Gestión de datos y secretos:** Credenciales gestionadas mediante variables de entorno (`.env` en local, *GitHub Secrets* en CI) con un `.env.example` versionado.
-- **Evidencias y depuración:**
+## 5. Environments, Browsers, and CI/CD Strategy
+
+- **Implemented browser:** Chromium. Firefox and WebKit are not enabled or validated in the current
+  configuration.
+- **Data and secrets:** credentials are supplied through environment variables (`.env` locally and
+  GitHub Secrets in CI), with a versioned `.env.example` template.
+- **Evidence and debugging:**
   - `trace: 'on-first-retry'`
   - `screenshot: 'only-on-failure'`
   - `video: 'retain-on-failure'`
-  - Publicación automática del **Playwright HTML Report** como artefacto en GitHub Actions en cada ejecución (`if: always()`).
+  - The workflow uploads `playwright-report/` and `test-results/` as artifacts when the job finishes,
+    unless it is cancelled.
 
----
+## 6. Next Steps
 
-## 6. Criterios de Entrada y Salida (Entry / Exit Criteria)
-- **Criterios de entrada:** URL de SauceDemo disponible, entorno Node.js LTS configurado, dependencias instaladas y variables de entorno definidas.
-- **Criterios de salida (Definition of Done de la suite):**
-  - 100% de los casos `@smoke` aprobados en CI.
-  - 0 *flaky tests* sin investigar (ningún test depende del orden de ejecución ni de tiempos fijos).
-  - Código revisado con linter/formatter (ESLint + Prettier) y documentación actualizada en `README.md` y `docs/test-plan.md`.
+- Enable and validate Firefox and WebKit execution, including in CI.
+- Add login tests for an empty username, an empty password, and both fields empty.
+- Add product-detail coverage for navigation, information validation, and available actions.
+
+## 7. Entry and Exit Criteria
+
+- **Entry criteria:** SauceDemo is available, Node.js LTS is configured, dependencies are installed,
+  and required environment variables are defined.
+- **Exit criteria (suite definition of done):**
+  - 100% of `@smoke` cases pass in CI.
+  - No unexplored flaky tests; tests do not depend on execution order or fixed delays.
+  - Code has been reviewed with the linter/formatter (ESLint + Prettier), and `README.md` and
+    `docs/test-plan.md` are up to date.
