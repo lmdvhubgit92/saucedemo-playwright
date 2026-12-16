@@ -17,8 +17,8 @@ The scope, test scenarios, priorities, and associated risks are documented in
 - **Page Object Model:** reusable page interactions and locators live in `pages/`.
 - **Reusable authenticated session:** `tests/auth.setup.ts` signs in and saves Playwright
   `storageState` to `.auth/standard-user.json`; the authenticated Chromium project reuses it.
-- **Centralized data:** checkout validation scenarios and product names are maintained in
-  `test-data/`.
+- **Centralized data:** checkout field-validation scenarios are maintained in
+  `test-data/checkout-data.ts`.
 - **Shared utilities:** `pages/price.utils.ts` parses displayed prices consistently.
 - **Test labels:** `@smoke` marks critical-path checks and `@regression` marks broader functional
   coverage.

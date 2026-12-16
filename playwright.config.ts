@@ -30,7 +30,7 @@ export default defineConfig({
         storageState: '.auth/standard-user.json',
       },
       dependencies: ['setup'],
-      testIgnore: /login\.spec\.ts/,
+      testIgnore: /(login|seed)\.spec\.ts/,
     },
     {
       name: 'login-chromium',
