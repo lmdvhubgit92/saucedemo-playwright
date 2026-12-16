@@ -12,9 +12,7 @@ test.describe('Catalog - HU-02', () => {
 
   test('Ordena productos por precio de menor a mayor @regression', async () => {
     const sortOption = 'Price (low to high)';
-    if ((await inventoryPage.getSelectedSortOption()) !== sortOption) {
-      await inventoryPage.sortBy(sortOption);
-    }
+    await inventoryPage.sortBy(sortOption);
 
     const prices = await inventoryPage.getProductPrices();
     expect(prices.length).toBeGreaterThan(0);
@@ -23,9 +21,7 @@ test.describe('Catalog - HU-02', () => {
 
   test('Ordena productos por precio de mayor a menor @regression', async () => {
     const sortOption = 'Price (high to low)';
-    if ((await inventoryPage.getSelectedSortOption()) !== sortOption) {
-      await inventoryPage.sortBy(sortOption);
-    }
+    await inventoryPage.sortBy(sortOption);
 
     const prices = await inventoryPage.getProductPrices();
     expect(prices.length).toBeGreaterThan(0);
@@ -34,9 +30,7 @@ test.describe('Catalog - HU-02', () => {
 
   test('Ordena productos por nombre de A a Z @regression', async () => {
     const sortOption = 'Name (A to Z)';
-    if ((await inventoryPage.getSelectedSortOption()) !== sortOption) {
-      await inventoryPage.sortBy(sortOption);
-    }
+    await inventoryPage.sortBy(sortOption);
 
     const names = await inventoryPage.getProductNames();
     expect(names.length).toBeGreaterThan(0);
@@ -45,9 +39,7 @@ test.describe('Catalog - HU-02', () => {
 
   test('Ordena productos por nombre de Z a A @regression', async () => {
     const sortOption = 'Name (Z to A)';
-    if ((await inventoryPage.getSelectedSortOption()) !== sortOption) {
-      await inventoryPage.sortBy(sortOption);
-    }
+    await inventoryPage.sortBy(sortOption);
 
     const names = await inventoryPage.getProductNames();
     expect(names.length).toBeGreaterThan(0);

@@ -36,10 +36,6 @@ test.describe('Shopping Cart - HU-03', () => {
     const products = await inventoryPage.getAvailableProducts(1, 2);
     const [productToRemove, ...remainingProducts] = products;
 
-    if (!productToRemove) {
-      throw new Error('No product is available to remove from the inventory.');
-    }
-
     for (const productName of products) {
       await inventoryPage.addProductToCart(productName);
     }
@@ -59,10 +55,6 @@ test.describe('Shopping Cart - HU-03', () => {
   }) => {
     const products = await inventoryPage.getAvailableProducts(1, 2);
     const [productToRemove, ...remainingProducts] = products;
-
-    if (!productToRemove) {
-      throw new Error('No product is available to remove from the cart.');
-    }
 
     for (const productName of products) {
       await inventoryPage.addProductToCart(productName);

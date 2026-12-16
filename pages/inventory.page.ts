@@ -2,10 +2,7 @@ import { type Locator, type Page } from '@playwright/test';
 import { parsePrice } from './price.utils';
 
 type InventorySortOption =
-  | 'Name (A to Z)'
-  | 'Name (Z to A)'
-  | 'Price (low to high)'
-  | 'Price (high to low)';
+  'Name (A to Z)' | 'Name (Z to A)' | 'Price (low to high)' | 'Price (high to low)';
 
 export class InventoryPage {
   readonly title: Locator;
@@ -75,21 +72,15 @@ export class InventoryPage {
   }
 
   async openProductDetails(productName: string): Promise<void> {
-    await this.productCard(productName)
-      .getByText(productName, { exact: true })
-      .click();
+    await this.productCard(productName).getByText(productName, { exact: true }).click();
   }
 
   async addProductToCart(productName: string): Promise<void> {
-    await this.productCard(productName)
-      .getByRole('button', { name: 'Add to cart' })
-      .click();
+    await this.productCard(productName).getByRole('button', { name: 'Add to cart' }).click();
   }
 
   async removeProductFromCart(productName: string): Promise<void> {
-    await this.productCard(productName)
-      .getByRole('button', { name: 'Remove' })
-      .click();
+    await this.productCard(productName).getByRole('button', { name: 'Remove' }).click();
   }
 
   private productCard(productName: string): Locator {

@@ -50,9 +50,7 @@ export class CartPage {
   }
 
   async removeProductFromCart(productName: string): Promise<void> {
-    await this.cartItem(productName)
-      .getByRole('button', { name: 'Remove' })
-      .click();
+    await this.cartItem(productName).getByRole('button', { name: 'Remove' }).click();
   }
 
   async continueShopping(): Promise<void> {
