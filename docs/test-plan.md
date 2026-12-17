@@ -17,8 +17,9 @@ support stable execution, fast CI/CD feedback, and traceability when tests fail.
 
 Current coverage consists of scenarios implemented in `tests/`:
 
-- **Authentication and session (TC-01–TC-05):** successful login, incorrect password, locked-out
-  user, accessing inventory without a session, and logging out from the sidebar menu.
+- **Authentication and session (TC-01–TC-05, TC-12–TC-14):** successful login, incorrect password,
+  empty username, empty password, both fields empty, locked-out user, accessing inventory without a
+  session, and logging out from the sidebar menu.
 - **Catalog (TC-06–TC-07):** sorting by price (low to high and high to low) and by name (A–Z and
   Z–A).
 - **Cart (TC-08–TC-09):** adding multiple products and checking the cart count; removing products
@@ -64,6 +65,9 @@ Current coverage consists of scenarios implemented in `tests/`:
 | **TC-09** | HU-03 Cart | Remove products from the catalog/cart and preserve cart state after reload or view changes | Medium (P2) | `@regression` | Cart state becomes inconsistent or is lost |
 | **TC-10** | HU-04 Checkout | Complete a purchase (E2E) and verify totals | High (P1) | `@smoke` | Customers cannot complete purchases |
 | **TC-11** | HU-04 Checkout | Validate required fields in Checkout Step 1 | Medium (P2) | `@regression` | Orders are submitted without required information |
+| **TC-12** | HU-01 Auth | Login fails with an empty username | Medium (P2) | `@regression` | Authentication accepts a missing username |
+| **TC-13** | HU-01 Auth | Login fails with an empty password | Medium (P2) | `@regression` | Authentication accepts a missing password |
+| **TC-14** | HU-01 Auth | Login fails with both username and password empty | Medium (P2) | `@regression` | Authentication accepts missing credentials |
 
 ### Tagging Convention
 
@@ -90,7 +94,6 @@ scenarios.
 ## 6. Next Steps
 
 - Enable and validate Firefox and WebKit execution, including in CI.
-- Add login tests for an empty username, an empty password, and both fields empty.
 - Add product-detail coverage for navigation, information validation, and available actions.
 
 ## 7. Entry and Exit Criteria

@@ -35,6 +35,27 @@ test.describe('Authentication - HU-01', () => {
     );
   });
 
+  test('Login fallido con username vacío @regression', async () => {
+    await loginPage.login('', requiredEnv('SAUCE_PASSWORD'));
+
+    await expect(loginPage.errorMessage).toBeVisible();
+    await expect(loginPage.errorMessage).toContainText('Epic sadface: Username is required');
+  });
+
+  test('Login fallido con password vacío @regression', async () => {
+    await loginPage.login(requiredEnv('STANDARD_USER'), '');
+
+    await expect(loginPage.errorMessage).toBeVisible();
+    await expect(loginPage.errorMessage).toContainText('Epic sadface: Password is required');
+  });
+
+  test('Login fallido con username y password vacíos @regression', async () => {
+    await loginPage.login('', '');
+
+    await expect(loginPage.errorMessage).toBeVisible();
+    await expect(loginPage.errorMessage).toContainText('Epic sadface: Username is required');
+  });
+
   test('Login fallido con usuario bloqueado @regression', async () => {
     await loginPage.login(requiredEnv('LOCKED_OUT_USER'), requiredEnv('SAUCE_PASSWORD'));
 

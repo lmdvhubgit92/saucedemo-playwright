@@ -7,10 +7,10 @@ objects, and reliable CI feedback.
 
 ## What This Project Tests
 
-The suite covers authentication, catalog sorting, cart updates and persistence, and checkout totals
-and required-field validation. The application under test is [SauceDemo](https://www.saucedemo.com).
-The scope, test scenarios, priorities, and associated risks are documented in
-[`docs/test-plan.md`](docs/test-plan.md).
+The suite covers authentication—including missing username and password validation—catalog sorting,
+cart updates and persistence, and checkout totals and required-field validation. The application
+under test is [SauceDemo](https://www.saucedemo.com). The scope, test scenarios, priorities, and
+associated risks are documented in [`docs/test-plan.md`](docs/test-plan.md).
 
 ## Architecture and Practices
 
