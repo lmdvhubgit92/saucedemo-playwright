@@ -12,6 +12,17 @@ cart updates and persistence, and checkout totals and required-field validation.
 under test is [SauceDemo](https://www.saucedemo.com). The scope, test scenarios, priorities, and
 associated risks are documented in [`docs/test-plan.md`](docs/test-plan.md).
 
+## Test Coverage
+
+| Spec file | Tests | `@smoke` | `@regression` |
+| --- | ---: | ---: | ---: |
+| `login.spec.ts` | 7 | 1 | 6 |
+| `catalog.spec.ts` | 4 | 0 | 4 |
+| `cart.spec.ts` | 5 | 1 | 4 |
+| `checkout.spec.ts` | 4 | 1 | 3 |
+| `logout.spec.ts` | 1 | 0 | 1 |
+| **Total** | **21** | **3** | **18** |
+
 ## Architecture and Practices
 
 - **Page Object Model:** reusable page interactions and locators live in `pages/`.
@@ -54,11 +65,19 @@ Edit `.env` with the appropriate SauceDemo values before running tests.
 
 ```sh
 npx playwright test
+npm test
 npx playwright test --grep @smoke
+npm run test:smoke
 npx playwright test --grep @regression
+npm run test:regression
 npx playwright show-report
 npx tsc --noEmit
+npm run typecheck
 npm run lint
 npm run format:check
 npm run format
 ```
+
+## Author
+
+Luis Manuel de Veer - QA Analyst | [LinkedIn](https://www.linkedin.com/in/luisdeveer)
